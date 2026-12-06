@@ -1,0 +1,41 @@
+﻿@model IEnumerable<HotelBookingSystem.MVC.ViewModels.RoomViewModel>
+
+<h2>Rooms</h2>
+
+<p>
+    <a asp-controller="Hotel"
+       asp-action="HotelBranches"
+       asp-route-id="@ViewBag.HotelID"
+       class="btn btn-secondary">
+        ← Back
+    </a>
+
+    <a asp-action="Create"
+       asp-route-branchId="@ViewBag.BranchID"
+       class="btn btn-success">
+        Add Room
+    </a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Adults</th>
+            <th>Children</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Type</td>
+                <td>@item.NumberOfAdults</td>
+                <td>@item.NumberOfChilds</td>
+            </tr>
+        }
+    </tbody>
+</table>

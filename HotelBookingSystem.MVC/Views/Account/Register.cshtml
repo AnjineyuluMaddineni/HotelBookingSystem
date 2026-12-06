@@ -1,0 +1,217 @@
+﻿@model HotelBookingSystem.Core.DTOs.RegisterUserDTO
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        min-height: 100vh;
+    }
+
+    .register-container {
+        margin-top: 50px;
+        margin-bottom: 50px;
+    }
+
+    .register-card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .card-header-custom {
+        background: linear-gradient(90deg,#0d6efd,#6610f2);
+        color: white;
+        padding: 25px;
+    }
+
+        .card-header-custom h2 {
+            margin: 0;
+            font-weight: bold;
+        }
+
+    .card-body {
+        padding: 35px;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            box-shadow: 0 0 10px rgba(13,110,253,.3);
+            border-color: #0d6efd;
+        }
+
+    .btn-register {
+        width: 100%;
+        border-radius: 12px;
+        padding: 12px;
+        font-size: 18px;
+        font-weight: 600;
+        background: linear-gradient(90deg,#0d6efd,#6610f2);
+        border: none;
+    }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            transition: .3s;
+        }
+
+    .login-link {
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .login-link:hover {
+            color: #0d6efd;
+        }
+
+    .text-danger {
+        font-size: 14px;
+    }
+</style>
+
+<div class="container register-container">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+
+            <div class="card register-card">
+
+                <div class="card-header card-header-custom text-center">
+                    <h2>🏨 Create Account</h2>
+                    <p class="mb-0">Register for Hotel Booking System</p>
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="Register"
+                          asp-fragment="main"
+                          method="post">
+
+                        <div asp-validation-summary="All"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label"></label>
+                            <input asp-for="Name"
+                                   class="form-control"
+                                   placeholder="Enter your name" />
+                            <span asp-validation-for="Name"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NationalID" class="form-label"></label>
+                            <input asp-for="NationalID"
+                                   class="form-control"
+                                   placeholder="Enter National ID" />
+                            <span asp-validation-for="NationalID"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PhoneNumber"
+                                   class="form-label">
+                            </label>
+
+                            <input asp-for="PhoneNumber"
+                                   class="form-control"
+                                   placeholder="Enter phone number" />
+
+                            <span asp-validation-for="PhoneNumber"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email"
+                                   class="form-label">
+                            </label>
+
+                            <input asp-for="Email"
+                                   type="email"
+                                   class="form-control"
+                                   placeholder="Enter email address" />
+
+                            <span asp-validation-for="Email"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password"
+                                   class="form-label">
+                            </label>
+
+                            <input asp-for="Password"
+                                   type="password"
+                                   class="form-control"
+                                   placeholder="Enter password" />
+
+                            <span asp-validation-for="Password"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="RepeatPassword"
+                                   class="form-label">
+                                Confirm Password
+                            </label>
+
+                            <input asp-for="RepeatPassword"
+                                   type="password"
+                                   class="form-control"
+                                   placeholder="Confirm password" />
+
+                            <span asp-validation-for="RepeatPassword"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">
+                                Age Category
+                            </label>
+
+                            <select class="form-select"
+                                    id="AgeCategory"
+                                    name="AgeCategory">
+                                <option value="0">👶 Child</option>
+                                <option value="1">🧑 Adult</option>
+                            </select>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary btn-register">
+                            Create Account
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <a asp-action="Login"
+                           class="login-link">
+                            Already have an account?
+                            Login here
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

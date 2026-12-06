@@ -1,0 +1,86 @@
+﻿@{
+    ViewData["Title"] = "Booking Success";
+}
+
+<style>
+    body {
+        background-color: #f4f7fb;
+    }
+
+    .success-container {
+        max-width: 700px;
+        margin: 80px auto;
+    }
+
+    .success-card {
+        background: white;
+        border-radius: 20px;
+        padding: 50px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,.15);
+    }
+
+    .success-icon {
+        font-size: 80px;
+        color: #28a745;
+    }
+
+    .success-title {
+        margin-top: 20px;
+        color: #28a745;
+        font-weight: bold;
+    }
+
+    .success-text {
+        color: #6c757d;
+        font-size: 18px;
+        margin-bottom: 30px;
+    }
+
+    .btn-custom {
+        padding: 12px 30px;
+        font-size: 17px;
+        border-radius: 30px;
+        margin: 5px;
+    }
+</style>
+
+<div class="success-container">
+
+    <div class="success-card">
+
+        <div class="success-icon">
+            ✅
+        </div>
+
+        <h2 class="success-title">
+            Booking Successful!
+        </h2>
+
+        <p class="success-text">
+            Congratulations! Your hotel room has been booked successfully.
+            <br />
+            We hope you enjoy your stay.
+        </p>
+
+        <a asp-action="CustomerBookings"
+           asp-controller="Hotel"
+           class="btn btn-primary btn-custom">
+            📖 View My Bookings
+        </a>
+
+        <a asp-action="Index"
+           asp-controller="Hotel"
+           class="btn btn-success btn-custom">
+            🏨 Book Another Hotel
+        </a>
+
+        <a asp-action="Index"
+           asp-controller="Home"
+           class="btn btn-secondary btn-custom">
+            🏠 Home
+        </a>
+
+    </div>
+
+</div>

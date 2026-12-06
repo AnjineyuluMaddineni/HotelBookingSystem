@@ -1,0 +1,103 @@
+﻿@model HotelBookingSystem.MVC.ViewModels.RoomViewModel
+
+@{
+    ViewData["Title"] = "Add Room";
+}
+
+<h1>Add Room</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form asp-action="Create" method="post">
+
+            <!-- Hidden Branch ID -->
+            <input asp-for="BranchID" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger">
+            </div>
+
+            <!-- Display Branch ID -->
+            <div class="mb-3">
+                <label class="form-label">Branch ID</label>
+
+                <input value="@Model.BranchID"
+                       class="form-control"
+                       readonly />
+            </div>
+
+            <!-- Room Type -->
+            <div class="mb-3">
+                <label asp-for="Type"
+                       class="form-label">
+                </label>
+
+                <select asp-for="Type"
+                        class="form-select">
+
+                    <option value="">-- Select Room Type --</option>
+                    <option value="0">Single</option>
+                    <option value="1">Double</option>
+                    <option value="2">Suite</option>
+
+                </select>
+
+                <span asp-validation-for="Type"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <!-- Adults -->
+            <div class="mb-3">
+                <label asp-for="NumberOfAdults"
+                       class="form-label">
+                </label>
+
+                <input asp-for="NumberOfAdults"
+                       class="form-control" />
+
+                <span asp-validation-for="NumberOfAdults"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <!-- Children -->
+            <div class="mb-3">
+                <label asp-for="NumberOfChilds"
+                       class="form-label">
+                </label>
+
+                <input asp-for="NumberOfChilds"
+                       class="form-control" />
+
+                <span asp-validation-for="NumberOfChilds"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <!-- Buttons -->
+            <button type="submit"
+                    class="btn btn-success">
+                Save Room
+            </button>
+
+            <a asp-action="Index"
+               asp-route-branchId="@Model.BranchID"
+               class="btn btn-secondary">
+                Back
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

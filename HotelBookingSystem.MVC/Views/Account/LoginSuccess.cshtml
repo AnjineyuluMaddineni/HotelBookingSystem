@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = "Login Success";
+}
+
+<style>
+    .success-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 70vh;
+    }
+
+    .success-card {
+        background: #fff;
+        padding: 50px;
+        border-radius: 20px;
+        box-shadow: 0px 10px 30px rgba(0,0,0,0.1);
+        text-align: center;
+        max-width: 600px;
+        width: 100%;
+    }
+
+    .success-icon {
+        font-size: 80px;
+        color: #28a745;
+        margin-bottom: 20px;
+    }
+
+    .success-title {
+        color: #28a745;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .success-text {
+        color: #666;
+        font-size: 20px;
+        margin-bottom: 30px;
+    }
+
+    .btn-browse {
+        padding: 12px 35px;
+        border-radius: 30px;
+        font-size: 18px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container success-container">
+
+    <div class="success-card">
+
+        <div class="success-icon">
+            ✅
+        </div>
+
+        <h2 class="success-title">
+            Login Successful!
+        </h2>
+
+        <p class="success-text">
+            Welcome to the Hotel Booking System.
+            You have successfully logged in.
+        </p>
+
+        <a asp-action="Index"
+           asp-controller="Hotel"
+           class="btn btn-success btn-browse">
+            🏨 Browse Hotels
+        </a>
+
+    </div>
+
+</div>

@@ -1,0 +1,88 @@
+﻿@using Microsoft.AspNetCore.Http
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<style>
+    .home-container {
+        text-align: center;
+        padding: 80px 20px;
+        background-color: #f8f9fa;
+        border-radius: 20px;
+        margin-top: 40px;
+        box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .home-title {
+        font-size: 50px;
+        font-weight: bold;
+        color: #0d6efd;
+        margin-bottom: 20px;
+    }
+
+    .home-text {
+        font-size: 20px;
+        color: #555;
+        margin-bottom: 30px;
+    }
+
+    .btn-custom {
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-size: 18px;
+        font-weight: 600;
+        margin: 10px;
+    }
+</style>
+
+<div class="container">
+    <div class="home-container">
+
+        @if (Context.Session.GetString("Token") == null)
+        {
+            <h1 class="home-title">
+                🏨 Welcome to Hotel Booking System
+            </h1>
+
+            <p class="home-text">
+                Book your favorite hotels easily and manage your reservations online.
+            </p>
+
+            <a asp-controller="Account"
+               asp-action="Login"
+               class="btn btn-primary btn-custom">
+                Login
+            </a>
+
+            <a asp-controller="Account"
+               asp-action="Register"
+               class="btn btn-outline-primary btn-custom">
+                Create Account
+            </a>
+        }
+        else
+        {
+            <h1 class="home-title text-success">
+                🎉 Welcome Back!
+            </h1>
+
+            <p class="home-text">
+                You have successfully logged in to the Hotel Booking System.
+            </p>
+
+            <a asp-controller="Hotel"
+               asp-action="Index"
+               class="btn btn-success btn-custom">
+                Browse Hotels
+            </a>
+
+            <a asp-controller="Hotel"
+               asp-action="CustomerBookings"
+               class="btn btn-primary btn-custom">
+                My Bookings
+            </a>
+        }
+
+    </div>
+</div>

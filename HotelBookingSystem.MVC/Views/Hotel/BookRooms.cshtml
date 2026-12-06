@@ -1,0 +1,195 @@
+﻿@model HotelBookingSystem.Core.DTOs.PostBookingDTO
+
+@{
+    ViewData["Title"] = "Book Rooms";
+}
+
+<style>
+    body {
+        background-color: #f4f6f9;
+    }
+
+    .booking-container {
+        max-width: 950px;
+        margin: auto;
+        padding: 30px;
+    }
+
+    .booking-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+        .booking-header h2 {
+            color: #0d6efd;
+            font-weight: bold;
+            font-size: 35px;
+        }
+
+        .booking-header p {
+            color: gray;
+            font-size: 18px;
+        }
+
+    .room-card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0px 8px 20px rgba(0,0,0,0.08);
+        border-left: 6px solid #0d6efd;
+        transition: 0.3s;
+    }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 12px 30px rgba(0,0,0,0.15);
+        }
+
+    .room-title {
+        color: #0d6efd;
+        font-weight: bold;
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 12px;
+        padding: 12px;
+        height: 50px;
+    }
+
+    .submit-btn {
+        background: linear-gradient(90deg,#0d6efd,#0a58ca);
+        color: white;
+        border: none;
+        padding: 15px 50px;
+        font-size: 18px;
+        font-weight: 600;
+        border-radius: 40px;
+        transition: .3s;
+    }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(90deg,#0a58ca,#084298);
+        }
+</style>
+
+<div class="booking-container">
+
+    <div class="booking-header">
+        <h2>🏨 Complete Your Booking</h2>
+        <p>Please provide room details to continue.</p>
+    </div>
+
+    <form asp-action="SubmitBooking" method="post">
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-4">
+        </div>
+
+        <!-- Hidden Fields -->
+        <input asp-for="customerID" hidden />
+        <input asp-for="BranchID" hidden />
+        <input asp-for="CheckIn" hidden />
+        <input asp-for="CheckOut" hidden />
+        <input asp-for="NumberOfRooms" hidden />
+
+        @for (var i = 0; i < Model.NumberOfRooms; i++)
+        {
+            <div class="room-card">
+
+                <h3 class="room-title">
+                    🛏 Room @(i + 1)
+                </h3>
+
+                <div class="mb-4">
+                    <label class="form-label">
+                        Room Type
+                    </label>
+
+                    <select class="form-select"
+                            name="postRoomDTOs[@i].Type">
+
+                        <option value="0">
+                            Single Room
+                        </option>
+
+                        <option value="1">
+                            Double Room
+                        </option>
+
+                        <option value="2">
+                            Suite Room
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Number of Adults
+                        </label>
+
+                        <input class="form-control"
+                               name="postRoomDTOs[@i].NumberOfAdults"
+                               type="number"
+                               min="1"
+                               value="1"
+                               required />
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Number of Children
+                        </label>
+
+                        <input class="form-control"
+                               name="postRoomDTOs[@i].NumberOfChilds"
+                               type="number"
+                               min="0"
+                               value="0"
+                               required />
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+        <div class="text-center mt-4">
+
+            <button type="submit"
+                    class="submit-btn">
+                ✅ Submit Booking
+            </button>
+
+            <button type="button"
+                    class="btn btn-secondary btn-lg ms-3"
+                    onclick="history.back();">
+                ← Back
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,57 @@
+﻿@model HotelBookingSystem.MVC.ViewModels.BranchViewModel
+
+<h2>Edit Branch</h2>
+
+<form asp-action="EditBranch" method="post">
+
+    <input asp-for="ID" type="hidden" />
+    <input asp-for="HotelID" type="hidden" />
+
+    <div class="mb-3">
+        <label>Hotel ID</label>
+        <input value="@Model.HotelID"
+               class="form-control"
+               readonly />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Country"></label>
+        <input asp-for="Country"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="State"></label>
+        <input asp-for="State"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="City"></label>
+        <input asp-for="City"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Street"></label>
+        <input asp-for="Street"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PostalCode"></label>
+        <input asp-for="PostalCode"
+               class="form-control" />
+    </div>
+
+    <button class="btn btn-warning">
+        Update Branch
+    </button>
+
+    <a asp-action="HotelBranches"
+       asp-route-hotelId="@Model.HotelID"
+       class="btn btn-secondary">
+        Back
+    </a>
+
+</form>

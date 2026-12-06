@@ -1,0 +1,121 @@
+﻿@model HotelBookingSystem.MVC.ViewModels.BranchViewModel
+
+@{
+    ViewData["Title"] = "Create Branch";
+}
+
+<h1>Create Branch</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form asp-action="CreateBranch"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger">
+            </div>
+
+            <!-- Display Hotel ID -->
+            <div class="mb-3">
+                <label class="form-label">
+                    Hotel ID
+                </label>
+
+                <input value="@Model.HotelID"
+                       class="form-control"
+                       readonly />
+
+                <!-- Hidden field for POST -->
+                <input asp-for="HotelID"
+                       type="hidden" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Country"
+                       class="form-label">
+                </label>
+
+                <input asp-for="Country"
+                       class="form-control" />
+
+                <span asp-validation-for="Country"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="State"
+                       class="form-label">
+                </label>
+
+                <input asp-for="State"
+                       class="form-control" />
+
+                <span asp-validation-for="State"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="City"
+                       class="form-label">
+                </label>
+
+                <input asp-for="City"
+                       class="form-control" />
+
+                <span asp-validation-for="City"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Street"
+                       class="form-label">
+                </label>
+
+                <input asp-for="Street"
+                       class="form-control" />
+
+                <span asp-validation-for="Street"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PostalCode"
+                       class="form-label">
+                </label>
+
+                <input asp-for="PostalCode"
+                       class="form-control" />
+
+                <span asp-validation-for="PostalCode"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-success">
+                Save Branch
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

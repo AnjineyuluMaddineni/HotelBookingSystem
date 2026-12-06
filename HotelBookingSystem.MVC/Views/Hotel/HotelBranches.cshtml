@@ -1,0 +1,112 @@
+﻿@model IEnumerable<HotelBookingSystem.MVC.ViewModels.BranchViewModel>
+
+@{
+    ViewData["Title"] = "Hotel Branches";
+}
+
+<h1 class="mb-4">Hotel Branches</h1>
+
+<div class="mb-3">
+
+    <button type="button"
+            class="btn btn-secondary"
+            onclick="history.back();">
+        ← Back
+    </button>
+
+    <a asp-controller="Hotel"
+       asp-action="CreateBranch"
+       asp-route-hotelId="@ViewBag.HotelID"
+       class="btn btn-success">
+        Add Branch
+    </a>
+
+</div>
+
+<table class="table table-bordered table-hover table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>ID</th>
+            <th>Country</th>
+            <th>State</th>
+            <th>City</th>
+            <th>Street</th>
+            <th>Postal Code</th>
+            <th>Hotel ID</th>
+            <th width="350">Actions</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td>@item.ID</td>
+
+                    <td>@item.Country</td>
+
+                    <td>@item.State</td>
+
+                    <td>@item.City</td>
+
+                    <td>@item.Street</td>
+
+                    <td>@item.PostalCode</td>
+
+                    <td>@item.HotelID</td>
+
+                    <td>
+
+                        <a asp-action="Book"
+                           asp-route-branchID="@item.ID"
+                           class="btn btn-primary btn-sm">
+                            Book
+                        </a>
+
+                        <a asp-controller="Room"
+                           asp-action="Index"
+                           asp-route-branchId="@item.ID"
+                           class="btn btn-success btn-sm">
+                            Manage Rooms
+                        </a>
+
+                        <a asp-action="EditBranch"
+                           asp-route-id="@item.ID"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a asp-action="DeleteBranch"
+                           asp-route-id="@item.ID"
+                           class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+
+                <td colspan="8" class="text-center text-danger">
+                    No Branches Found
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

@@ -1,0 +1,84 @@
+﻿@{
+    ViewData["Title"] = "Register Success";
+}
+
+<style>
+    body {
+        background: linear-gradient(to right, #e8f5e9, #f1f8e9);
+    }
+
+    .success-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 70vh;
+    }
+
+    .success-card {
+        background: white;
+        padding: 50px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0px 10px 30px rgba(0,0,0,0.1);
+        max-width: 600px;
+        width: 100%;
+    }
+
+    .success-icon {
+        font-size: 80px;
+        color: #28a745;
+        margin-bottom: 20px;
+    }
+
+    .success-title {
+        color: #28a745;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .success-text {
+        color: #666;
+        font-size: 20px;
+        margin-bottom: 30px;
+    }
+
+    .btn-login {
+        padding: 12px 35px;
+        border-radius: 30px;
+        font-size: 18px;
+        font-weight: 600;
+        transition: .3s;
+    }
+
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0px 10px 20px rgba(40,167,69,.3);
+        }
+</style>
+
+<div class="container success-container">
+
+    <div class="success-card">
+
+        <div class="success-icon">
+            🎉
+        </div>
+
+        <h2 class="success-title">
+            Registration Successful!
+        </h2>
+
+        <p class="success-text">
+            Congratulations! Your account has been created successfully.
+            You can now log in and start booking hotels.
+        </p>
+
+        <a asp-action="Login"
+           asp-controller="Account"
+           class="btn btn-success btn-login">
+            🔐 Login Now
+        </a>
+
+    </div>
+
+</div>

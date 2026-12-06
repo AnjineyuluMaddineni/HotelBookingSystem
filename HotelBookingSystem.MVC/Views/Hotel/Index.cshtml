@@ -1,0 +1,67 @@
+﻿@model IEnumerable<HotelBookingSystem.MVC.ViewModels.HotelViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>All Hotels</h1>
+
+<p>
+    <a asp-action="Create"
+       class="btn btn-success">
+        Create New Hotel
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th width="350px">
+                Actions
+            </th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @item.ID
+                </td>
+
+                <td>
+                    @item.Name
+                </td>
+
+                <td>
+
+                    <a asp-action="HotelBranches"
+                       asp-route-id="@item.ID"
+                       class="btn btn-info btn-sm">
+                        See Branches
+                    </a>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@item.ID"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.ID"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
